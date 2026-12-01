@@ -1,6 +1,6 @@
 # What stack to build X with
 
-Researched on **2026-10-16**. **[V]** means several independent sources agree; **[U]** means unverified or from general knowledge. Prices move all the time, so tell the user to check the vendor's pricing page before they commit.
+Researched on **2026-12-01**. GitHub activity checks (pushed in the last ~4 months, archived or not) could not run this time: the API was blocked for repos outside this one. Maintained-status of the other tools is carried over from the last run unless noted. **[V]** means several independent sources agree; **[U]** means unverified or from general knowledge. Prices move all the time, so tell the user to check the vendor's pricing page before they commit.
 
 **Default rule:** use the least infrastructure that works. Write code only when you need custom tools or strict control, or when the thing is a product you'll sell. For models: Haiku for high-volume simple steps, Sonnet for most agents, Opus or Fable for hard reasoning (see models-and-costs.md).
 
@@ -70,7 +70,7 @@ Rule: validate the idea in a builder, then move to Claude Code + Next.js once re
 - **Documents:** give Claude the PDF directly. Use OCR or parsing services (Mistral OCR, Unstructured, LlamaParse) for scanned or very large batches [U]. Always check extracted numbers.
 
 ## 6. Observability and evals
-Langfuse (open source, self-hostable), Braintrust (eval-first, CI gates), LangSmith (LangChain users), Helicone (quick proxy logging and costs), Arize Phoenix (drift monitoring plus traces; heavy for an MVP), `claude plugin eval` (for Claude Code plugins). Start with 20–50 real examples and one pass/fail check each before you pay for a platform.
+Langfuse (open source, self-hostable; ClickHouse acquired it in January 2026 and says it stays open source), Braintrust (eval-first, CI gates), LangSmith (LangChain users), Helicone (quick proxy logging and costs; reportedly joined Mintlify in March 2026 and the hosted product is in maintenance mode *(unverified: one secondary source)*, so check before choosing it for new work), Arize Phoenix (drift monitoring plus traces; heavy for an MVP), `claude plugin eval` (for Claude Code plugins). Start with 20–50 real examples and one pass/fail check each before you pay for a platform.
 
 ## 7. SaaS MVP defaults
 | Layer | Default | Alternative |
