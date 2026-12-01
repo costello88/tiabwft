@@ -1,13 +1,13 @@
 # Models, token spend and settings
 
-Checked against the official docs on **2026-10-16**. Prices and limits change, so for an exact figure, check the source link (or the `claude-api` skill) before quoting it. Items marked *(unverified)* could not be confirmed.
+Checked against the official docs on **2026-12-01**. Prices and limits change, so for an exact figure, check the source link (or the `claude-api` skill) before quoting it. Items marked *(unverified)* could not be confirmed.
 
 ## Which model
 Sources: platform.claude.com/docs/en/models/overview, platform.claude.com/docs/en/about-claude/pricing
 
 | Model | ID | $ per M tokens in / out | Batch in / out | Pick it for |
 |---|---|---|---|---|
-| Fable 5.1 | claude-fable-5-1 | 10 / 50 | 5 / 25 | the hardest reasoning and long agent runs, when Opus at high effort still falls short |
+| Fable 5.2 | claude-fable-5-2 | 8 / 40 | 4 / 20 | the hardest reasoning and long agent runs, when Opus at high effort still falls short |
 | Opus 5.5 | claude-opus-5-5 | 4 / 20 | 2 / 10 | the default: long agentic coding and knowledge work |
 | Sonnet 5.5 | claude-sonnet-5-5 | 2 / 10 | 1 / 5 | everyday coding, smart subagents, about half the price of Opus |
 | Haiku 5.5 | claude-haiku-5-5 | 0.10 / 0.50 (≤100K prompt), 0.50 / 2.50 above | 0.05 / 0.25 | bulk classification, extraction, routing, cheap subagents |
@@ -18,6 +18,7 @@ All four have a 1M context window, 128K max output, tools, images and adaptive t
 - Plan on a big model, execute on a cheaper one: `/model opusplan` uses Opus in plan mode and Sonnet for the work.
 - Subagents inherit the main model unless their frontmatter sets `model: haiku` or `model: sonnet`. This is the biggest lever for agents that fan out.
 - A quick edit or question on Fable or Opus is overkill: suggest `/model sonnet`. Something hard that keeps failing on Sonnet or Haiku: suggest Opus, or Opus at a higher effort.
+- Older models (Fable 5.1 at $10 / $50, Opus 5 and 4.5–4.8 at $5 / $25, Sonnet 4.6 at $3 / $15, Haiku 4.5 at $1 / $5) are still listed and cost more than their 5.5 replacements. Don't recommend them for new work. Opus 4.8's fast mode was removed on 2026-11-30.
 
 ## Spending fewer tokens in Claude Code
 Source: code.claude.com/docs/en/costs
@@ -27,9 +28,9 @@ Source: code.claude.com/docs/en/costs
 | See spend | `/usage` (`/context` for what fills the window) | the user asks about cost or limits |
 | New topic | `/clear` (`/rename` and `/resume` to come back later) | the conversation has moved on to unrelated work |
 | Shrink context | `/compact <what to keep>` | over about 60% full and the same task continues. Compacting is itself a big request |
-| Auto-compact point | `/autocompact 500k` or `"autoCompactWindow": 200000` (100K–1M) | long sessions |
+| Auto-compact point | `/autocompact 500k` or `"autoCompactWindow": 200000` (100K or more, or `auto`) | long sessions |
 | Effort | `/effort low`, or `"effortLevel": "medium"` (low to xhigh; max only per session) | simple work at high effort, or hard work at low effort |
-| Fast mode | `/fast` | Opus 5.5 only, at $8 / $40 per M tokens: speed costs more. Subscriptions need usage credits |
+| Fast mode | `/fast` | Fable 5.2 ($16 / $80) and Opus 5.5 ($8 / $40) per M tokens: speed costs more. Subscriptions need usage credits |
 | Subagents | the Agent tool with `model: haiku` / `sonnet` | research or fan-out work. Only the summary comes back into the main context |
 | Explore agent | built-in, read-only, levels quick / medium / very thorough | broad searches of a codebase |
 | CLAUDE.md | keep it under about 200 lines and move workflow details into skills (they load on demand) | CLAUDE.md is long |
@@ -58,8 +59,8 @@ Precedence, highest first: managed settings, then `--settings`, then `.claude/se
 ## When building on the API
 Sources: platform.claude.com/docs/en/build-with-claude/prompt-caching, /batch-processing, /token-counting
 
-- **Prompt caching**: writes cost 1.25× input (5-minute TTL) or 2× (1-hour TTL); reads cost 0.1× (0.05× on Opus and Sonnet 5.5, 0.025× on Fable 5.1). The minimum cacheable size is 512 tokens; there are at most 4 breakpoints. Order: tools, system, messages. A change early in that order invalidates everything after it, so keep varying text late.
-- **Batch API**: 50% off; up to 100,000 requests or 256 MB per batch; most batches finish within an hour. Use it for anything that doesn't need an instant answer. *(Whether it stacks with caching is unverified.)*
+- **Prompt caching**: writes cost 1.25× input (5-minute TTL) or 2× (1-hour TTL); reads cost 0.1× (0.05× on Opus and Sonnet 5.5, 0.025× on Fable 5.2). The minimum cacheable size is 512 tokens on the 5.5 models and Fable 5.x (1,024 on Sonnet 5); there are at most 4 breakpoints. Order: tools, system, messages. A change early in that order invalidates everything after it, so keep varying text late.
+- **Batch API**: 50% off, and it stacks with caching; up to 100,000 requests or 256 MB per batch; most batches finish within an hour. Use it for anything that doesn't need an instant answer.
 - **Token counting**: `POST /v1/messages/count_tokens` is free (with its own rate limits). Count against the model you'll actually use.
 - **Thinking**: on the 5.x models, use `thinking: {type: "adaptive"}` with an effort level. The old `budget_tokens` style returns an error.
 
@@ -69,7 +70,8 @@ Source: claude.com/pricing (check it for current prices)
 | Plan | Roughly | Best for |
 |---|---|---|
 | Pro | $20/mo ($17/mo yearly) | light or part-time Claude Code use |
-| Max (5× / 20×) | from $100/mo | all-day Claude Code use; keeps hitting Pro limits |
+| Max | $100/mo (5× Pro usage) | all-day Claude Code use; keeps hitting Pro limits |
+| Ultra | $200/mo (10× Pro weekly usage; no 5-hour limit for verified accounts) | heaviest daily use |
 | Team Standard / Premium | $25 / $125 per seat per month ($20 / $100 yearly) | teams; Premium has 5× the usage |
 | Enterprise | $20/seat plus usage at API rates, 20-seat minimum | larger organisations |
 | API (pay per token) | per token | CI, scripts, batch jobs, products you ship |

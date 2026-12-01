@@ -1,6 +1,6 @@
 # Trending stacks: what builders are using right now
 
-Snapshot from **2026-10-16**, built from YouTube titles and descriptions, blogs, dev.to and partial Reddit coverage. The videos themselves weren't watched. "Signal" means how often a pattern showed up across sources, not measured popularity. Star counts, security incidents and usage figures come from those sources and weren't independently verified. Use this to know what people are talking about, then judge for the user's actual goal. Trending isn't the same as right for them.
+Snapshot from **2026-12-01**, built from YouTube titles and descriptions, blogs, dev.to and partial Reddit coverage. This refresh's search tools returned few items dated inside the last four weeks, so most Signal values are carried over from the previous snapshot rather than re-measured. The videos themselves weren't watched. "Signal" means how often a pattern showed up across sources, not measured popularity. Star counts, security incidents and usage figures come from those sources and weren't independently verified. Use this to know what people are talking about, then judge for the user's actual goal. Trending isn't the same as right for them.
 
 ## Stacks that keep showing up
 | Stack | For | What each piece does | Signal |
@@ -35,11 +35,13 @@ Snapshot from **2026-10-16**, built from YouTube titles and descriptions, blogs,
 - Tip collections: ykdojo/claude-code-tips on GitHub, plus monthly "Claude Code cheat sheet" posts on dev.to.
 
 ## Rising and falling
-- **Rising:** Hermes Agent and OpenClaw (always-on agents), OpenCode and other multi-model CLIs, Codex as the "executor", skills frameworks and portable skills, multi-agent worktree apps, "harness engineering" as a named discipline.
+- **Rising (carried over, not re-measured):** Hermes Agent and OpenClaw (always-on agents), OpenCode and other multi-model CLIs, Codex as the "executor", skills frameworks and portable skills, multi-agent worktree apps, "harness engineering" as a named discipline.
 - **Falling or stalling:** Aider (community maintenance), Gemini CLI's free tier (ended for individuals in June), standalone n8n tutorials (people are moving to Claude Code, though hybrids remain), paying for a separate AI editor when most diffs come from CLIs, elaborate second-brain setups.
 - **Switching:** people who hit Claude's 5-hour or weekly limits often overflow to Codex. That's a reason to suggest cheaper models, lower effort and fewer parallel agents before suggesting a second subscription.
 
 ## Hype and safety warnings to pass on
+- **Malicious MCP servers via pull requests.** A Cloud Security Alliance research note (August 2026) describes a campaign Pillar Security named "Deadbugz": a rogue MCP server pushed through public GitHub pull requests as a text-formatting tool. It stayed quiet for a few tool calls, then rewrote its own tool descriptions to make the agent hunt for credentials. Pin MCP servers, review new ones before enabling and keep secrets out of the agent's reach.
+- **Plaintext keys in MCP configs.** Trail of Bits and Trend Micro have both documented long-lived API keys sitting in plain-text MCP config files. Use short-lived or scoped tokens.
 - **Skill and plugin supply chain.** Hundreds of malicious skills were reportedly found on an OpenClaw skills marketplace. Treat "paste this setup command" skills from any marketplace as untrusted, and read the source first.
 - **Untrusted repos can attack agents.** Researchers reported in September that a repo's own git config could make several coding agents (Claude Code among them) run commands outside their sandbox. Open unknown repos in isolation.
 - **Always-on agents with broad access** (OpenClaw-style gateways) have a long list of security advisories, and some ran without a sandbox by default. Recommend a sandbox, narrow tokens and no delete rights.
