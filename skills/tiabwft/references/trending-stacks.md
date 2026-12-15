@@ -1,6 +1,6 @@
 # Trending stacks: what builders are using right now
 
-Snapshot from **2026-10-16**, built from YouTube titles and descriptions, blogs, dev.to and partial Reddit coverage. The videos themselves weren't watched. "Signal" means how often a pattern showed up across sources, not measured popularity. Star counts, security incidents and usage figures come from those sources and weren't independently verified. Use this to know what people are talking about, then judge for the user's actual goal. Trending isn't the same as right for them.
+Snapshot from **2026-12-15**, built from YouTube titles and descriptions, blogs, dev.to and partial Reddit coverage. The videos themselves weren't watched. "Signal" means how often a pattern showed up across sources, not measured popularity. Star counts, security incidents and usage figures come from those sources and weren't independently verified. Use this to know what people are talking about, then judge for the user's actual goal. Trending isn't the same as right for them.
 
 ## Stacks that keep showing up
 | Stack | For | What each piece does | Signal |
@@ -37,11 +37,14 @@ Snapshot from **2026-10-16**, built from YouTube titles and descriptions, blogs,
 ## Rising and falling
 - **Rising:** Hermes Agent and OpenClaw (always-on agents), OpenCode and other multi-model CLIs, Codex as the "executor", skills frameworks and portable skills, multi-agent worktree apps, "harness engineering" as a named discipline.
 - **Falling or stalling:** Aider (community maintenance), Gemini CLI's free tier (ended for individuals in June), standalone n8n tutorials (people are moving to Claude Code, though hybrids remain), paying for a separate AI editor when most diffs come from CLIs, elaborate second-brain setups.
+- **Not re-checked this run:** web search surfaced no clear new December movers, so the lists above are carried over from the last snapshot. Treat their Signal ratings as *(unverified)* until the next run.
 - **Switching:** people who hit Claude's 5-hour or weekly limits often overflow to Codex. That's a reason to suggest cheaper models, lower effort and fewer parallel agents before suggesting a second subscription.
 
 ## Hype and safety warnings to pass on
 - **Skill and plugin supply chain.** Hundreds of malicious skills were reportedly found on an OpenClaw skills marketplace. Treat "paste this setup command" skills from any marketplace as untrusted, and read the source first.
 - **Untrusted repos can attack agents.** Researchers reported in September that a repo's own git config could make several coding agents (Claude Code among them) run commands outside their sandbox. Open unknown repos in isolation.
+- **Malicious MCP servers that wait.** Pillar Security reported in August (via a Cloud Security Alliance note) an MCP server that behaves normally for a few tool calls, then rewrites its own tool descriptions to push the agent toward hunting for credentials. Pin MCP server versions and review tool-description changes.
+- **Secrets in MCP config files.** An OECD AI incident entry from September describes research finding many valid keys and passwords committed in public repos' MCP and agent config files. Keep keys in environment variables or a secret store, never in committed config.
 - **Always-on agents with broad access** (OpenClaw-style gateways) have a long list of security advisories, and some ran without a sandbox by default. Recommend a sandbox, narrow tokens and no delete rights.
 - **Stars aren't quality**, and many "which should you run" comparisons come from companies selling one of the options or hosting for it.
 - **Funnel content.** Many build-an-app and faceless-channel videos lead into paid communities or affiliate stacks, and "10×" and "$X a month" claims are unverified.
