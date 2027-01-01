@@ -1,6 +1,6 @@
 # What stack to build X with
 
-Researched on **2026-10-16**. **[V]** means several independent sources agree; **[U]** means unverified or from general knowledge. Prices move all the time, so tell the user to check the vendor's pricing page before they commit.
+Researched on **2027-01-01**. **[V]** means several independent sources agree; **[U]** means unverified or from general knowledge. Prices move all the time, so tell the user to check the vendor's pricing page before they commit.
 
 **Default rule:** use the least infrastructure that works. Write code only when you need custom tools or strict control, or when the thing is a product you'll sell. For models: Haiku for high-volume simple steps, Sonnet for most agents, Opus or Fable for hard reasoning (see models-and-costs.md).
 
@@ -8,7 +8,7 @@ Researched on **2026-10-16**. **[V]** means several independent sources agree; *
 | Option | Pick when | Cost / effort | Watch out |
 |---|---|---|---|
 | Claude Agent SDK (Py/TS) | you want Claude Code's agent loop (tools, files, MCP, subagents) inside your own app | tokens only; medium; you host it | it needs a sandbox and long-running compute, so serverless timeouts bite |
-| Claude Managed Agents | Anthropic hosts the loop and the sandbox | tokens plus about $0.08 per active session-hour [U]; low | Claude only; batch and fast-mode discounts reportedly don't apply [U]; check the docs for beta status |
+| Claude Managed Agents | Anthropic hosts the loop and the sandbox | tokens plus a per-session-hour runtime fee (see Anthropic's pricing page); low | Claude only; the batch discount doesn't apply; check the docs for beta status |
 | `claude -p` headless / GitHub Actions | work tied to a repo: PR review, triage, docs, codegen | tokens plus CI minutes; low | set explicit tool and permission allow-lists; never expose secrets to untrusted PRs |
 | Scheduled cloud routines | recurring jobs that run without your laptop on (digests, monitoring) | part of the plan or API usage [U]; lowest | not for low-latency or per-user products |
 | LangGraph | explicit stateful graphs, human-in-the-loop, checkpoints | free; high | more abstraction than most agents need |
@@ -70,7 +70,7 @@ Rule: validate the idea in a builder, then move to Claude Code + Next.js once re
 - **Documents:** give Claude the PDF directly. Use OCR or parsing services (Mistral OCR, Unstructured, LlamaParse) for scanned or very large batches [U]. Always check extracted numbers.
 
 ## 6. Observability and evals
-Langfuse (open source, self-hostable), Braintrust (eval-first, CI gates), LangSmith (LangChain users), Helicone (quick proxy logging and costs), Arize Phoenix (drift monitoring plus traces; heavy for an MVP), `claude plugin eval` (for Claude Code plugins). Start with 20–50 real examples and one pass/fail check each before you pay for a platform.
+Langfuse (open source, self-hostable; ClickHouse bought it in January and the repo is still active), Braintrust (eval-first, CI gates), LangSmith (LangChain users), Helicone (quick proxy logging and costs; it changed owners at least once this year and reportedly went into maintenance mode [U], so check before relying on it), Arize Phoenix (drift monitoring plus traces; heavy for an MVP; its parent Arize was reportedly acquired [U]), `claude plugin eval` (for Claude Code plugins). Start with 20–50 real examples and one pass/fail check each before you pay for a platform.
 
 ## 7. SaaS MVP defaults
 | Layer | Default | Alternative |
@@ -80,12 +80,12 @@ Langfuse (open source, self-hostable), Braintrust (eval-first, CI gates), LangSm
 | Payments | Stripe Checkout + webhooks | Lemon Squeezy, Paddle (merchant of record) |
 | Email | Resend | Postmark |
 | Hosting | Vercel for the app | Railway or Render for workers |
-| LLM | Sonnet 5.5, Haiku 5.5 for cheap steps | Opus 5.5 for hard ones |
+| LLM | Sonnet 5.6, Haiku 5.5 for cheap steps | Opus 5.6 for hard ones |
 
 Turn on Supabase row-level security from day one, verify Stripe webhooks, and set up SPF/DKIM before sending email.
 
 ## 8. Five starter stacks
-1. **Solo SaaS MVP**: Next.js written with Claude Code, on Vercel; Supabase (DB, auth, pgvector); Stripe; Resend; Sonnet 5.5; an Agent SDK worker on Railway if it needs an agent; Langfuse. About $0–50/mo before customers [U].
+1. **Solo SaaS MVP**: Next.js written with Claude Code, on Vercel; Supabase (DB, auth, pgvector); Stripe; Resend; Sonnet 5.6; an Agent SDK worker on Railway if it needs an agent; Langfuse. About $0–50/mo before customers [U].
 2. **Internal business agent**: Managed Agents, or the Agent SDK on Cloud Run or a VPS; triggered by scheduled routines and Slack; MCP connectors to the company's tools; memory in files or Postgres; evals in Braintrust or Langfuse. A human approves anything that writes, sends or pays.
 3. **Content / social automation**: n8n or scheduled routines; Sonnet for drafts, Haiku for variants; Airtable or Supabase for the content queue; Typefully or Metricool to publish; a human approves before posting. Mind platform rules on automated posting and AI disclosure.
 4. **Customer-support agent**: the Agent SDK behind a webhook (Railway or Cloudflare); help articles in pgvector (or in cached context if small); Intercom or Zendesk via MCP; Haiku triages, Sonnet answers; hand off to a human on low confidence, refunds or legal topics; review failed conversations weekly in Langfuse.
